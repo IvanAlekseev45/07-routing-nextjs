@@ -2,7 +2,7 @@ import { HydrationBoundary, QueryClient, dehydrate } from "@tanstack/react-query
 
 import { fetchNoteById } from "../../../../lib/api";
 import NoteDetailsClient from "../../../notes/[id]/NoteDetails.client";
-import NotePreview from "./NotePreview";
+import NotePreview from "./NotePreview.client";
 
 interface PageProps {
   params: Promise<{
