@@ -11,6 +11,7 @@ export interface FetchNotesParams {
   search: string;
   page: number;
   perPage: number;
+  tag?: string;
 }
 
 export interface CreateNoteData {
@@ -28,12 +29,19 @@ const notes = axios.create({
   },
 });
 
-const fetchNotes = async (search: string, page: number): Promise<FetchNotesResponse> => {
+const fetchNotes = async (
+  search: string,
+  page: number,
+  tag?: string,
+): Promise<FetchNotesResponse> => {
   const params: FetchNotesParams = {
     search,
     page,
     perPage: 12,
   };
+  if (tag) {
+    params.tag = tag;
+  }
 
   const { data } = await notes.get<FetchNotesResponse>("/notes", { params });
 

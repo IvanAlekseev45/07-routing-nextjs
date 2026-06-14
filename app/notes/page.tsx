@@ -7,7 +7,7 @@ const NotesPage = async () => {
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
-    queryKey: ["notes", "", 1],
+    queryKey: ["notes", "", 1, undefined],
     queryFn: () => fetchNotes("", 1),
   });
 
